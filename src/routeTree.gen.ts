@@ -9,38 +9,147 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as CreateRouteImport } from './routes/create'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SyncIdRouteImport } from './routes/sync.$id'
+import { Route as SingIdRouteImport } from './routes/sing.$id'
+import { Route as PlaybackIdRouteImport } from './routes/playback.$id'
+import { Route as AuthSignupRouteImport } from './routes/auth.signup'
+import { Route as AuthSigninRouteImport } from './routes/auth.signin'
 
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CreateRoute = CreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SyncIdRoute = SyncIdRouteImport.update({
+  id: '/sync/$id',
+  path: '/sync/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SingIdRoute = SingIdRouteImport.update({
+  id: '/sing/$id',
+  path: '/sing/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlaybackIdRoute = PlaybackIdRouteImport.update({
+  id: '/playback/$id',
+  path: '/playback/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSignupRoute = AuthSignupRouteImport.update({
+  id: '/auth/signup',
+  path: '/auth/signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthSigninRoute = AuthSigninRouteImport.update({
+  id: '/auth/signin',
+  path: '/auth/signin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/create': typeof CreateRoute
+  '/dashboard': typeof DashboardRoute
+  '/auth/signin': typeof AuthSigninRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/playback/$id': typeof PlaybackIdRoute
+  '/sing/$id': typeof SingIdRoute
+  '/sync/$id': typeof SyncIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/create': typeof CreateRoute
+  '/dashboard': typeof DashboardRoute
+  '/auth/signin': typeof AuthSigninRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/playback/$id': typeof PlaybackIdRoute
+  '/sing/$id': typeof SingIdRoute
+  '/sync/$id': typeof SyncIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/create': typeof CreateRoute
+  '/dashboard': typeof DashboardRoute
+  '/auth/signin': typeof AuthSigninRoute
+  '/auth/signup': typeof AuthSignupRoute
+  '/playback/$id': typeof PlaybackIdRoute
+  '/sing/$id': typeof SingIdRoute
+  '/sync/$id': typeof SyncIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/create'
+    | '/dashboard'
+    | '/auth/signin'
+    | '/auth/signup'
+    | '/playback/$id'
+    | '/sing/$id'
+    | '/sync/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/create'
+    | '/dashboard'
+    | '/auth/signin'
+    | '/auth/signup'
+    | '/playback/$id'
+    | '/sing/$id'
+    | '/sync/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/create'
+    | '/dashboard'
+    | '/auth/signin'
+    | '/auth/signup'
+    | '/playback/$id'
+    | '/sing/$id'
+    | '/sync/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CreateRoute: typeof CreateRoute
+  DashboardRoute: typeof DashboardRoute
+  AuthSigninRoute: typeof AuthSigninRoute
+  AuthSignupRoute: typeof AuthSignupRoute
+  PlaybackIdRoute: typeof PlaybackIdRoute
+  SingIdRoute: typeof SingIdRoute
+  SyncIdRoute: typeof SyncIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/create': {
+      id: '/create'
+      path: '/create'
+      fullPath: '/create'
+      preLoaderRoute: typeof CreateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,22 +157,54 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sync/$id': {
+      id: '/sync/$id'
+      path: '/sync/$id'
+      fullPath: '/sync/$id'
+      preLoaderRoute: typeof SyncIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sing/$id': {
+      id: '/sing/$id'
+      path: '/sing/$id'
+      fullPath: '/sing/$id'
+      preLoaderRoute: typeof SingIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/playback/$id': {
+      id: '/playback/$id'
+      path: '/playback/$id'
+      fullPath: '/playback/$id'
+      preLoaderRoute: typeof PlaybackIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/signup': {
+      id: '/auth/signup'
+      path: '/auth/signup'
+      fullPath: '/auth/signup'
+      preLoaderRoute: typeof AuthSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth/signin': {
+      id: '/auth/signin'
+      path: '/auth/signin'
+      fullPath: '/auth/signin'
+      preLoaderRoute: typeof AuthSigninRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CreateRoute: CreateRoute,
+  DashboardRoute: DashboardRoute,
+  AuthSigninRoute: AuthSigninRoute,
+  AuthSignupRoute: AuthSignupRoute,
+  PlaybackIdRoute: PlaybackIdRoute,
+  SingIdRoute: SingIdRoute,
+  SyncIdRoute: SyncIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { startInstance } from './start.ts'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-    config: Awaited<ReturnType<typeof startInstance.getOptions>>
-  }
-}
