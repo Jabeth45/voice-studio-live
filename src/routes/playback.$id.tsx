@@ -148,8 +148,8 @@ function Playback() {
       <Navbar />
       <main className="relative">
         <div className="absolute inset-x-0 top-0 h-72 bg-hero opacity-60" aria-hidden />
-        <audio ref={trackRef} src={trackUrl ?? undefined} />
-        <audio ref={voiceRef} src={voiceUrl ?? undefined} />
+        <audio ref={trackRef} src={trackUrl ?? undefined} preload="auto" playsInline />
+        <audio ref={voiceRef} src={voiceUrl ?? undefined} preload="auto" playsInline />
 
         <div className="relative mx-auto grid max-w-6xl gap-6 px-4 pb-24 pt-10 sm:px-6 lg:grid-cols-[1fr,420px]">
           <div>
@@ -179,7 +179,7 @@ function Playback() {
                       }`}
                       style={
                         active
-                          ? { textShadow: "0 0 30px oklch(0.78 0.21 295 / 0.4)" }
+                          ? { textShadow: "0 0 30px oklch(0.74 0.18 148 / 0.5)", color: "var(--neon)" }
                           : undefined
                       }
                     >
@@ -242,6 +242,18 @@ function Playback() {
                 </button>
               </div>
 
+              {/* Mixer — verify the vocal take is loud enough */}
+              <div className="mt-6 space-y-3">
+                <Mixer
+                  label="Your voice"
+                  value={voiceVol}
+                  onChange={setVoiceVol}
+                  disabled={!voiceUrl}
+                  accent
+                />
+                <Mixer label="Instrumental" value={trackVol} onChange={setTrackVol} />
+              </div>
+
               <div className="mt-6 grid grid-cols-2 gap-2">
                 {voiceUrl && (
                   <a
@@ -262,10 +274,50 @@ function Playback() {
                   <Mic className="h-4 w-4" /> {voiceUrl ? "New take" : "Record take"}
                 </Link>
               </div>
+              {voiceUrl && (
+                <p className="mt-3 text-center text-[11px] text-muted-foreground">
+                  Tip: press play to hear your voice mixed with the track.
+                </p>
+              )}
             </div>
           </aside>
         </div>
       </main>
+    </div>
+  );
+}
+
+function Mixer({
+  label,
+  value,
+  onChange,
+  disabled,
+  accent,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  disabled?: boolean;
+  accent?: boolean;
+}) {
+  return (
+    <div className={`flex items-center gap-3 ${disabled ? "opacity-40" : ""}`}>
+      <span className="w-24 shrink-0 text-xs text-muted-foreground">{label}</span>
+      <input
+        type="range"
+        min={0}
+        max={1}
+        step={0.01}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className={`h-1 w-full appearance-none rounded-full bg-secondary/80 ${
+          accent ? "accent-[oklch(0.74_0.18_148)]" : "accent-[oklch(0.72_0.13_235)]"
+        }`}
+      />
+      <span className="w-8 text-right text-xs tabular-nums text-muted-foreground">
+        {Math.round(value * 100)}
+      </span>
     </div>
   );
 }

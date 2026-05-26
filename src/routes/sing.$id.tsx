@@ -173,7 +173,7 @@ function Sing() {
               <p
                 key={activeIdx}
                 className="my-6 text-balance text-4xl font-semibold leading-tight text-foreground sm:text-6xl animate-lyric-in"
-                style={{ textShadow: recording ? "0 0 40px oklch(0.78 0.21 295 / 0.5)" : undefined }}
+                style={{ textShadow: recording ? "0 0 40px oklch(0.74 0.18 148 / 0.55)" : undefined }}
               >
                 {cur?.text ?? (recording ? "…" : "Ready when you are")}
               </p>
