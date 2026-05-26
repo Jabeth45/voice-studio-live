@@ -35,19 +35,45 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          {/* Apple-style minimal pill toggle */}
-          <button
-            onClick={toggle}
-            role="switch"
-            aria-checked={!isDark}
-            aria-label="Toggle theme"
-            className="relative h-7 w-12 rounded-full border border-border bg-secondary/70 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          {/* Minimal segmented theme switch (sun / moon) */}
+          <div
+            role="radiogroup"
+            aria-label="Theme"
+            className="relative inline-flex h-9 items-center rounded-full border border-border bg-secondary/60 p-1 backdrop-blur"
           >
             <span
-              className="absolute top-0.5 h-5 w-5 rounded-full bg-foreground shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-              style={{ transform: isDark ? "translateX(2px)" : "translateX(22px)" }}
+              aria-hidden
+              className="absolute top-1 h-7 w-7 rounded-full bg-background shadow-sm ring-1 ring-border transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: isDark ? "translateX(0)" : "translateX(28px)" }}
             />
-          </button>
+            <button
+              onClick={() => isDark || toggle()}
+              aria-label="Dark mode"
+              aria-checked={isDark}
+              role="radio"
+              className="relative z-[1] grid h-7 w-7 place-items-center rounded-full text-muted-foreground transition-colors data-[active=true]:text-foreground"
+              data-active={isDark}
+            >
+              <Moon className="h-3.5 w-3.5" />
+            </button>
+            <button
+              onClick={() => !isDark || toggle()}
+              aria-label="Light mode"
+              aria-checked={!isDark}
+              role="radio"
+              className="relative z-[1] grid h-7 w-7 place-items-center rounded-full text-muted-foreground transition-colors data-[active=true]:text-foreground"
+              data-active={!isDark}
+            >
+              <Sun className="h-3.5 w-3.5" />
+            </button>
+          </div>
+          <Link
+            to="/auth/signin"
+            className="hidden rounded-full border border-border px-4 py-1.5 text-sm text-foreground/90 transition-colors hover:bg-secondary sm:inline-block"
+          >
+            Sign in
+          </Link>
+        </div>
           <Link
             to="/auth/signin"
             className="hidden rounded-full border border-border px-4 py-1.5 text-sm text-foreground/90 transition-colors hover:bg-secondary sm:inline-block"
