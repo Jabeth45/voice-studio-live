@@ -74,13 +74,6 @@ export function Navbar() {
             Sign in
           </Link>
         </div>
-          <Link
-            to="/auth/signin"
-            className="hidden rounded-full border border-border px-4 py-1.5 text-sm text-foreground/90 transition-colors hover:bg-secondary sm:inline-block"
-          >
-            Sign in
-          </Link>
-        </div>
       </div>
     </header>
   );
