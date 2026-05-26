@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mic2 } from "lucide-react";
+import { Mic2, Moon, Sun } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 
 export function Navbar() {
