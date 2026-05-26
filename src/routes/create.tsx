@@ -119,14 +119,20 @@ function Create() {
             </Field>
           </div>
 
-          <Field label="Lyrics — one line at a time" className="mt-4">
+          <Field label="Lyrics" className="mt-4">
             <textarea
               value={lyrics}
               onChange={(e) => setLyrics(e.target.value)}
-              rows={10}
-              placeholder={"Driving through the night\nNeon lights painting the sky\nWe were never coming back"}
+              rows={12}
+              placeholder={"Paste your full lyrics here — verses, chorus, everything.\n\nWe'll automatically split it into lines for syncing."}
               className="w-full resize-none rounded-xl bg-secondary/60 px-4 py-3 leading-relaxed outline-none ring-ring focus:ring-2"
             />
+            <span className="mt-2 block text-xs text-muted-foreground">
+              Paste the whole song. Each new line becomes one syncable lyric line.
+              {lyrics.trim() && (
+                <> · <span className="text-foreground/80">{lyrics.split("\n").map(l => l.trim()).filter(Boolean).length} lines detected</span></>
+              )}
+            </span>
           </Field>
 
           <button

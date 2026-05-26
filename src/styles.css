@@ -35,79 +35,111 @@
   --font-display: var(--font-display);
 }
 
-/* Dark = default (Spotify-style) */
+/* ============================================
+   DARK (default) — Spotify charcoal + green
+   ============================================ */
 :root {
-  --radius: 0.875rem;
-  --background: oklch(0.16 0.015 270);
-  --foreground: oklch(0.98 0.005 270);
-  --card: oklch(0.21 0.02 270);
-  --card-foreground: oklch(0.98 0.005 270);
-  --popover: oklch(0.21 0.02 270);
-  --popover-foreground: oklch(0.98 0.005 270);
-  --primary: oklch(0.78 0.21 295);
-  --primary-foreground: oklch(0.16 0.015 270);
-  --secondary: oklch(0.26 0.025 270);
-  --secondary-foreground: oklch(0.98 0.005 270);
-  --muted: oklch(0.24 0.02 270);
-  --muted-foreground: oklch(0.72 0.025 270);
-  --accent: oklch(0.78 0.18 220);
-  --accent-foreground: oklch(0.16 0.015 270);
+  --radius: 1rem;
+
+  /* Deep charcoal base, almost-black with a hint of cool */
+  --background: oklch(0.155 0.006 270);
+  --foreground: oklch(0.985 0.003 270);
+  --card: oklch(0.195 0.008 270);
+  --card-foreground: oklch(0.985 0.003 270);
+  --popover: oklch(0.195 0.008 270);
+  --popover-foreground: oklch(0.985 0.003 270);
+
+  /* Primary = Spotify-style green (active / play / record) */
+  --primary: oklch(0.74 0.18 148);
+  --primary-foreground: oklch(0.14 0.01 270);
+
+  --secondary: oklch(0.235 0.01 270);
+  --secondary-foreground: oklch(0.985 0.003 270);
+  --muted: oklch(0.22 0.008 270);
+  --muted-foreground: oklch(0.7 0.015 270);
+
+  /* Accent = soft blue (focus / links / secondary interactions) */
+  --accent: oklch(0.72 0.13 235);
+  --accent-foreground: oklch(0.14 0.01 270);
+
   --destructive: oklch(0.65 0.24 25);
-  --destructive-foreground: oklch(0.98 0.005 270);
-  --border: oklch(1 0 0 / 8%);
-  --input: oklch(1 0 0 / 10%);
-  --ring: oklch(0.78 0.21 295 / 60%);
-  --neon: oklch(0.78 0.21 295);
-  --neon-2: oklch(0.78 0.18 220);
+  --destructive-foreground: oklch(0.985 0.003 270);
+
+  --border: oklch(1 0 0 / 7%);
+  --input: oklch(1 0 0 / 9%);
+  --ring: oklch(0.74 0.18 148 / 55%);
+
+  /* Brand accents used in gradients & glows */
+  --neon: oklch(0.74 0.18 148);     /* green */
+  --neon-2: oklch(0.7 0.15 165);    /* teal-green */
+  --violet: oklch(0.62 0.2 295);    /* violet ambience */
+  --blue: oklch(0.72 0.13 235);     /* soft blue */
+
   --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
 
+  /* Ambient hero glow keeps violet/blue for music-mood depth */
   --grad-hero: radial-gradient(
       80% 60% at 20% 10%,
-      oklch(0.45 0.18 295 / 0.5),
+      oklch(0.45 0.18 295 / 0.35),
       transparent 60%
     ),
-    radial-gradient(70% 60% at 90% 30%, oklch(0.45 0.16 220 / 0.4), transparent 60%),
-    radial-gradient(60% 60% at 50% 100%, oklch(0.4 0.18 320 / 0.35), transparent 60%);
+    radial-gradient(70% 60% at 90% 30%, oklch(0.45 0.16 220 / 0.3), transparent 60%),
+    radial-gradient(60% 60% at 50% 100%, oklch(0.55 0.18 148 / 0.22), transparent 60%);
+
+  /* Action gradient = green-led for play/record/active */
   --grad-accent: linear-gradient(135deg, var(--neon), var(--neon-2));
-  --shadow-glow: 0 0 0 1px oklch(1 0 0 / 0.06),
-    0 20px 60px -20px oklch(0.78 0.21 295 / 0.55);
-  --glass: oklch(1 0 0 / 0.04);
-  --glass-border: oklch(1 0 0 / 0.08);
+
+  --shadow-glow: 0 0 0 1px oklch(1 0 0 / 0.05),
+    0 18px 50px -22px oklch(0.74 0.18 148 / 0.5);
+  --glass: oklch(1 0 0 / 0.035);
+  --glass-border: oklch(1 0 0 / 0.07);
 }
 
+/* ============================================
+   LIGHT — Apple-style soft white
+   ============================================ */
 .light {
-  --background: oklch(0.99 0.003 270);
-  --foreground: oklch(0.18 0.02 270);
+  --background: oklch(0.995 0.002 270);
+  --foreground: oklch(0.16 0.015 270);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.02 270);
+  --card-foreground: oklch(0.16 0.015 270);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.02 270);
-  --primary: oklch(0.55 0.22 295);
+  --popover-foreground: oklch(0.16 0.015 270);
+
+  --primary: oklch(0.58 0.17 148);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.95 0.01 270);
-  --secondary-foreground: oklch(0.18 0.02 270);
-  --muted: oklch(0.95 0.01 270);
-  --muted-foreground: oklch(0.45 0.02 270);
-  --accent: oklch(0.55 0.18 220);
+
+  --secondary: oklch(0.96 0.005 270);
+  --secondary-foreground: oklch(0.16 0.015 270);
+  --muted: oklch(0.96 0.005 270);
+  --muted-foreground: oklch(0.46 0.015 270);
+
+  --accent: oklch(0.55 0.14 235);
   --accent-foreground: oklch(0.99 0 0);
+
   --destructive: oklch(0.6 0.24 25);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.18 0.02 270 / 10%);
-  --input: oklch(0.18 0.02 270 / 12%);
-  --ring: oklch(0.55 0.22 295 / 50%);
-  --neon: oklch(0.55 0.22 295);
-  --neon-2: oklch(0.55 0.18 220);
+
+  --border: oklch(0.16 0.015 270 / 8%);
+  --input: oklch(0.16 0.015 270 / 10%);
+  --ring: oklch(0.58 0.17 148 / 45%);
+
+  --neon: oklch(0.58 0.17 148);
+  --neon-2: oklch(0.62 0.14 165);
+  --violet: oklch(0.55 0.18 295);
+  --blue: oklch(0.55 0.14 235);
 
   --grad-hero: radial-gradient(
       80% 60% at 20% 10%,
-      oklch(0.85 0.1 295 / 0.5),
+      oklch(0.92 0.05 295 / 0.55),
       transparent 60%
     ),
-    radial-gradient(70% 60% at 90% 30%, oklch(0.85 0.08 220 / 0.5), transparent 60%);
-  --shadow-glow: 0 0 0 1px oklch(0.18 0.02 270 / 0.06),
-    0 20px 60px -20px oklch(0.55 0.22 295 / 0.35);
-  --glass: oklch(1 0 0 / 0.6);
-  --glass-border: oklch(0.18 0.02 270 / 0.08);
+    radial-gradient(70% 60% at 90% 30%, oklch(0.92 0.05 220 / 0.55), transparent 60%);
+
+  --shadow-glow: 0 1px 2px oklch(0.16 0.015 270 / 0.04),
+    0 20px 50px -22px oklch(0.58 0.17 148 / 0.28);
+  --glass: oklch(1 0 0 / 0.7);
+  --glass-border: oklch(0.16 0.015 270 / 0.06);
 }
 
 @layer base {
@@ -119,7 +151,13 @@
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-display);
+    font-feature-settings: "ss01", "cv11";
+    letter-spacing: -0.011em;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.025em;
   }
 }
 
@@ -138,26 +176,29 @@
   }
   .glass {
     background: var(--glass);
-    backdrop-filter: blur(14px) saturate(140%);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
     border: 1px solid var(--glass-border);
   }
   .shadow-glow {
     box-shadow: var(--shadow-glow);
   }
   .ring-glow {
-    box-shadow: 0 0 0 4px oklch(0.78 0.21 295 / 0.2),
-      0 0 40px oklch(0.78 0.21 295 / 0.45);
+    box-shadow: 0 0 0 4px oklch(0.74 0.18 148 / 0.18),
+      0 0 40px oklch(0.74 0.18 148 / 0.4);
+  }
+  .text-lyric-active {
+    color: var(--neon);
+    text-shadow: 0 0 30px oklch(0.74 0.18 148 / 0.45);
   }
 }
 
 @keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 oklch(0.78 0.21 295 / 0.55);
+  0%, 100% {
+    box-shadow: 0 0 0 0 oklch(0.74 0.18 148 / 0.55);
   }
   50% {
-    box-shadow: 0 0 0 16px oklch(0.78 0.21 295 / 0);
+    box-shadow: 0 0 0 16px oklch(0.74 0.18 148 / 0);
   }
 }
 .animate-pulse-glow {
@@ -177,7 +218,7 @@
   }
 }
 .animate-lyric-in {
-  animation: lyric-in 0.5s ease-out both;
+  animation: lyric-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 ::-webkit-scrollbar {

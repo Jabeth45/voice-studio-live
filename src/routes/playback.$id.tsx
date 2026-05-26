@@ -58,31 +58,52 @@ function Playback() {
     return () => urls.forEach(URL.revokeObjectURL);
   }, [id]);
 
+  const [voiceVol, setVoiceVol] = useState(1);
+  const [trackVol, setTrackVol] = useState(0.85);
+
   useEffect(() => {
     const a = trackRef.current;
     if (!a) return;
-    const t = () => {
-      setTime(a.currentTime);
-      const v = voiceRef.current;
-      if (v && Math.abs(v.currentTime - a.currentTime) > 0.25) v.currentTime = a.currentTime;
-    };
+    // NOTE: we deliberately do NOT auto-sync v.currentTime from timeupdate.
+    // MediaRecorder webm blobs often have an unknown/Infinity duration, which
+    // makes setting currentTime silently fail or mute the element. Starting
+    // both audio elements together from a single user gesture keeps them in
+    // sync naturally.
+    const t = () => setTime(a.currentTime);
     const d = () => setDuration(a.duration || 0);
+    const onEnd = () => setPlaying(false);
     a.addEventListener("timeupdate", t);
     a.addEventListener("loadedmetadata", d);
-    a.addEventListener("ended", () => setPlaying(false));
+    a.addEventListener("ended", onEnd);
     return () => {
       a.removeEventListener("timeupdate", t);
       a.removeEventListener("loadedmetadata", d);
+      a.removeEventListener("ended", onEnd);
     };
   }, [trackUrl]);
+
+  useEffect(() => {
+    if (trackRef.current) trackRef.current.volume = trackVol;
+  }, [trackVol, trackUrl]);
+  useEffect(() => {
+    if (voiceRef.current) voiceRef.current.volume = voiceVol;
+  }, [voiceVol, voiceUrl]);
 
   const toggle = async () => {
     const a = trackRef.current,
       v = voiceRef.current;
     if (!a) return;
     if (a.paused) {
-      a.play();
-      v?.play().catch(() => {});
+      // Reset both to 0 to guarantee alignment on every play from the start
+      // (and to work around webm seek limitations).
+      try {
+        a.currentTime = 0;
+        if (v) v.currentTime = 0;
+      } catch {}
+      await Promise.all([
+        a.play().catch(() => {}),
+        v ? v.play().catch(() => {}) : Promise.resolve(),
+      ]);
       setPlaying(true);
     } else {
       a.pause();
@@ -92,8 +113,14 @@ function Playback() {
   };
 
   const seek = (t: number) => {
+    // Only seek the track. Voice (webm) seeking is unreliable; if user seeks,
+    // pause voice to avoid drift confusion.
     if (trackRef.current) trackRef.current.currentTime = t;
-    if (voiceRef.current) voiceRef.current.currentTime = t;
+    if (voiceRef.current) {
+      try {
+        voiceRef.current.currentTime = t;
+      } catch {}
+    }
   };
 
   const activeIdx = useMemo(() => {
@@ -121,8 +148,8 @@ function Playback() {
       <Navbar />
       <main className="relative">
         <div className="absolute inset-x-0 top-0 h-72 bg-hero opacity-60" aria-hidden />
-        <audio ref={trackRef} src={trackUrl ?? undefined} />
-        <audio ref={voiceRef} src={voiceUrl ?? undefined} />
+        <audio ref={trackRef} src={trackUrl ?? undefined} preload="auto" playsInline />
+        <audio ref={voiceRef} src={voiceUrl ?? undefined} preload="auto" playsInline />
 
         <div className="relative mx-auto grid max-w-6xl gap-6 px-4 pb-24 pt-10 sm:px-6 lg:grid-cols-[1fr,420px]">
           <div>
@@ -152,7 +179,7 @@ function Playback() {
                       }`}
                       style={
                         active
-                          ? { textShadow: "0 0 30px oklch(0.78 0.21 295 / 0.4)" }
+                          ? { textShadow: "0 0 30px oklch(0.74 0.18 148 / 0.5)", color: "var(--neon)" }
                           : undefined
                       }
                     >
@@ -215,6 +242,18 @@ function Playback() {
                 </button>
               </div>
 
+              {/* Mixer — verify the vocal take is loud enough */}
+              <div className="mt-6 space-y-3">
+                <Mixer
+                  label="Your voice"
+                  value={voiceVol}
+                  onChange={setVoiceVol}
+                  disabled={!voiceUrl}
+                  accent
+                />
+                <Mixer label="Instrumental" value={trackVol} onChange={setTrackVol} />
+              </div>
+
               <div className="mt-6 grid grid-cols-2 gap-2">
                 {voiceUrl && (
                   <a
@@ -235,10 +274,50 @@ function Playback() {
                   <Mic className="h-4 w-4" /> {voiceUrl ? "New take" : "Record take"}
                 </Link>
               </div>
+              {voiceUrl && (
+                <p className="mt-3 text-center text-[11px] text-muted-foreground">
+                  Tip: press play to hear your voice mixed with the track.
+                </p>
+              )}
             </div>
           </aside>
         </div>
       </main>
+    </div>
+  );
+}
+
+function Mixer({
+  label,
+  value,
+  onChange,
+  disabled,
+  accent,
+}: {
+  label: string;
+  value: number;
+  onChange: (v: number) => void;
+  disabled?: boolean;
+  accent?: boolean;
+}) {
+  return (
+    <div className={`flex items-center gap-3 ${disabled ? "opacity-40" : ""}`}>
+      <span className="w-24 shrink-0 text-xs text-muted-foreground">{label}</span>
+      <input
+        type="range"
+        min={0}
+        max={1}
+        step={0.01}
+        value={value}
+        disabled={disabled}
+        onChange={(e) => onChange(Number(e.target.value))}
+        className={`h-1 w-full appearance-none rounded-full bg-secondary/80 ${
+          accent ? "accent-[oklch(0.74_0.18_148)]" : "accent-[oklch(0.72_0.13_235)]"
+        }`}
+      />
+      <span className="w-8 text-right text-xs tabular-nums text-muted-foreground">
+        {Math.round(value * 100)}
+      </span>
     </div>
   );
 }
