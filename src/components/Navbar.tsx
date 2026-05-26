@@ -1,9 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { Moon, Sun, Mic2 } from "lucide-react";
+import { Mic2 } from "lucide-react";
 import { useTheme } from "@/lib/theme";
 
 export function Navbar() {
   const { theme, toggle } = useTheme();
+  const isDark = theme === "dark";
   return (
     <header className="sticky top-0 z-40 glass">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
@@ -33,22 +34,19 @@ export function Navbar() {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3">
+          {/* Apple-style minimal pill toggle */}
           <button
             onClick={toggle}
+            role="switch"
+            aria-checked={!isDark}
             aria-label="Toggle theme"
-            className="relative h-9 w-16 rounded-full border border-border bg-secondary/60 transition-colors hover:bg-secondary"
+            className="relative h-7 w-12 rounded-full border border-border bg-secondary/70 transition-colors hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span
-              className="absolute top-1 grid h-7 w-7 place-items-center rounded-full bg-accent-grad shadow-glow transition-all duration-300"
-              style={{ left: theme === "dark" ? "4px" : "calc(100% - 32px)" }}
-            >
-              {theme === "dark" ? (
-                <Moon className="h-3.5 w-3.5 text-primary-foreground" />
-              ) : (
-                <Sun className="h-3.5 w-3.5 text-primary-foreground" />
-              )}
-            </span>
+              className="absolute top-0.5 h-5 w-5 rounded-full bg-foreground shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              style={{ transform: isDark ? "translateX(2px)" : "translateX(22px)" }}
+            />
           </button>
           <Link
             to="/auth/signin"

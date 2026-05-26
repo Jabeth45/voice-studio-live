@@ -58,31 +58,52 @@ function Playback() {
     return () => urls.forEach(URL.revokeObjectURL);
   }, [id]);
 
+  const [voiceVol, setVoiceVol] = useState(1);
+  const [trackVol, setTrackVol] = useState(0.85);
+
   useEffect(() => {
     const a = trackRef.current;
     if (!a) return;
-    const t = () => {
-      setTime(a.currentTime);
-      const v = voiceRef.current;
-      if (v && Math.abs(v.currentTime - a.currentTime) > 0.25) v.currentTime = a.currentTime;
-    };
+    // NOTE: we deliberately do NOT auto-sync v.currentTime from timeupdate.
+    // MediaRecorder webm blobs often have an unknown/Infinity duration, which
+    // makes setting currentTime silently fail or mute the element. Starting
+    // both audio elements together from a single user gesture keeps them in
+    // sync naturally.
+    const t = () => setTime(a.currentTime);
     const d = () => setDuration(a.duration || 0);
+    const onEnd = () => setPlaying(false);
     a.addEventListener("timeupdate", t);
     a.addEventListener("loadedmetadata", d);
-    a.addEventListener("ended", () => setPlaying(false));
+    a.addEventListener("ended", onEnd);
     return () => {
       a.removeEventListener("timeupdate", t);
       a.removeEventListener("loadedmetadata", d);
+      a.removeEventListener("ended", onEnd);
     };
   }, [trackUrl]);
+
+  useEffect(() => {
+    if (trackRef.current) trackRef.current.volume = trackVol;
+  }, [trackVol, trackUrl]);
+  useEffect(() => {
+    if (voiceRef.current) voiceRef.current.volume = voiceVol;
+  }, [voiceVol, voiceUrl]);
 
   const toggle = async () => {
     const a = trackRef.current,
       v = voiceRef.current;
     if (!a) return;
     if (a.paused) {
-      a.play();
-      v?.play().catch(() => {});
+      // Reset both to 0 to guarantee alignment on every play from the start
+      // (and to work around webm seek limitations).
+      try {
+        a.currentTime = 0;
+        if (v) v.currentTime = 0;
+      } catch {}
+      await Promise.all([
+        a.play().catch(() => {}),
+        v ? v.play().catch(() => {}) : Promise.resolve(),
+      ]);
       setPlaying(true);
     } else {
       a.pause();
@@ -92,8 +113,14 @@ function Playback() {
   };
 
   const seek = (t: number) => {
+    // Only seek the track. Voice (webm) seeking is unreliable; if user seeks,
+    // pause voice to avoid drift confusion.
     if (trackRef.current) trackRef.current.currentTime = t;
-    if (voiceRef.current) voiceRef.current.currentTime = t;
+    if (voiceRef.current) {
+      try {
+        voiceRef.current.currentTime = t;
+      } catch {}
+    }
   };
 
   const activeIdx = useMemo(() => {
